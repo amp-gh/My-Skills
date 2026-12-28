@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: "Preserve and resume project state across agent sessions. Use for save, /save, сохрани, сохрани контекст, checkpoint, чекпоинт, snapshot, handoff, resume, /resume, продолжай, восстанови контекст, and proactive project milestones. Write or restore project-local HANDOFF.md, durable decisions and history; supports coding, infrastructure, research and non-Git work. Not for incidental mentions or ordinary chat."
+description: "Preserve and resume project state across agent sessions. Use for save, /save, сохрани, сохрани контекст, checkpoint, чекпоинт, snapshot, handoff, resume, /resume, продолжай, восстанови контекст, and proactive project milestones. Write or restore project-local HANDOFF.md, durable decisions and history; supports coding, infrastructure, research and non-Git work. Use only in a confirmed project workspace. Skip projectless conversations and incidental mentions."
 ---
 
 # Project continuity / Handoff v1.0
@@ -19,7 +19,11 @@ Inspired by the workflow of thieung/agent-skills `handoff` (MIT); this implement
 
 ## 2. Workspace and file layout
 
-Identify the intended workspace root from the user's selected project or explicit path; otherwise use the relevant enclosing Git root if available, or the current project directory. Do not create files in a generic home directory, drive root, or unrelated repository. For remote-only work, use the authorized local project workspace and reference remote targets; do not silently choose a server directory for the snapshot. If no appropriate writable workspace exists, report this and provide a copyable handoff. Do not create a global catch-all project memory.
+Before SAVE, CHECKPOINT, or RESUME, confirm the project root. Use a project folder designated by the user, a relevant repository root, or an active workspace clearly associated with the work. An explicitly identified non-Git project folder is valid. A generic current directory, home or drive root, global agent configuration, temporary location, or generated projectless chat workspace does not establish a project on its own. If the task spans projects, confirm the root for each and keep their files separate.
+
+If you cannot confirm a project, stop before looking for or writing continuity files. Skip automatic checkpoints and startup restoration silently. For an explicit handoff request, explain briefly that no project is selected and ask for the project folder. Never fall back to another directory or create a global snapshot.
+
+For remote-only work, use a confirmed, authorized local project workspace and reference remote targets. If the project is confirmed but its workspace is unwritable, report the limitation and provide a copyable handoff without writing it elsewhere.
 
 Canonical files, relative to the project root:
 
