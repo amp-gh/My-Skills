@@ -21,6 +21,31 @@ These rules apply to coding, infrastructure, research, documents and other proje
   For configuration changes, verify the tool resolves the intended files.
   Report what passed and what remains unverified.
 
+## Code readability
+
+Apply these rules when writing, editing and reviewing code in every project.
+
+- Follow the language idioms and the surrounding code. Choose short names
+  that describe the value or action in context. Prefer `messages`, `message`
+  and `retry_count` over `all_message_items_list`, `obj` and `cnt`.
+- Use the project's normal casing for local variables. For example, use
+  `api_key` for a Python local. Reserve names like `SECRET_TOKEN` for actual
+  constants or environment keys where that convention applies. Preserve
+  public names, configuration keys and serialized fields.
+- Iterate over values directly. Use indices when position matters. Prefer
+  a simple loop when it makes filtering, side effects or error handling
+  easier to follow. Keep comprehensions and method chains easy to scan.
+- Keep the main path clear. Use early returns or `continue` to reduce
+  nesting when helpful. Avoid one-use wrappers, redundant flags and
+  abstractions that add no meaning.
+- Explain non-obvious decisions, constraints and workarounds. Skip decorative
+  banners, numbered step comments and comments that repeat the next line.
+  Keep required documentation, license notices and tool directives.
+- Before finishing, review the changed code for readability. Use
+  `code-simplification` when a cleanup pass would help. Keep that pass
+  within scope, preserve behavior and verify the result. A skill's workflow
+  does not grant permission to commit, push or open a pull request.
+
 ## Research and fact-checking
 
 - Verify current or uncertain facts that affect the answer. Use web search
