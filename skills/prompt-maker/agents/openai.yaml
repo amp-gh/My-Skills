@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Maker"
+  short_description: "Write standalone prompts for another AI"
+  default_prompt: "Use $prompt-maker to turn this task into a prompt another AI can use."
