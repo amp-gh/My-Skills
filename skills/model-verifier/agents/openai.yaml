@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model Verifier"
+  short_description: "Compare API model behavior with local coding agents"
+  default_prompt: "Use $model-verifier to check a suspected model substitution against local references."

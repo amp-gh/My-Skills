@@ -66,6 +66,12 @@ Apply these rules when writing, editing and reviewing code in every project.
 
 ## Skills
 
+- Use `model-verifier` for suspected API model substitution. Match the exact
+  advertised model. For GPT use Codex with ChatGPT login, falling back only
+  to the official OpenAI API with separate authorization. For Gemini use
+  Antigravity CLI exclusively. For other families only OpenRouter and
+  TokenRouter through OpenCode are permitted as routed references.
+  If no eligible match exists, stop. Behavioral similarity cannot prove identity.
 - Use a matching installed skill when its workflow fits the task.
 - Use `break-ui` to stress-test a component with realistic edge-case data.
 - Use `find-skills` when the user asks to discover or install a skill.
